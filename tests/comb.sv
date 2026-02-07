@@ -1,9 +1,18 @@
+module single_line (
+    input  logic [3:0] a,
+    input  logic [3:0] b,
+    output logic [3:0] out
+);
+    // Expected logic: out = a + b;
+    always_comb out = a + b;
+endmodule
+
 module blocking_chain (
     input  logic [3:0] a,
     input  logic [3:0] b,
     output logic [3:0] out
 );
-    // Expected logic: out = (a + b) + a; -> (2*a + b)
+    // Expected logic: out = (a + b) + a
     always_comb begin
         out = a;
         out = out + b;
